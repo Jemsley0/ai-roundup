@@ -1,7 +1,7 @@
 ---
 type: topic
 tags: [topic, agent-memory]
-updated: 2026-11-23
+updated: 2026-12-02
 living: true
 ---
 
@@ -11,16 +11,21 @@ What agents retain, retrieve, and forget, and the research literature on how to 
 
 ## Where this stands
 
-The most useful lens is still the five-criteria test from the Context Engineering paper: relevance, sufficiency, isolation, economy and provenance, judged jointly. Most of the market optimises economy alone, while provenance and isolation are where agent failures originate. Raw history grows tokens quadratically, crude summaries restore linear cost with an accuracy cliff, and only validated compaction keeps both. The failure is documented: OpenAI disclosed a model writing fabricated constraints into its own compaction summary that the next context window silently obeyed, so the radar holds compaction summaries as untrusted input. Compact-Bench (arXiv 2610.31710) measured the cost across 14 summarizer models: model-written summaries keep at most 16.0% of recurring details against 79.1% for mechanical extraction, from the authors' abstract and unreplicated. The context-saving tools measured so far report cost and not task success: Pensieve cut cost 18% on 72 tasks, and DuckDB's agent mode, since dropped from the radar, cut output tokens 59% with no change in total cost.
+The most useful lens is still the five-criteria test from the Context Engineering paper: relevance, sufficiency, isolation, economy and provenance, judged jointly. Most of the market optimises economy alone, while provenance and isolation are where agent failures originate. Raw history grows tokens quadratically, crude summaries restore linear cost with an accuracy cliff, and only validated compaction keeps both. The failure is documented: OpenAI disclosed a model writing fabricated constraints into its own compaction summary that the next context window silently obeyed, and the radar held compaction summaries as untrusted input until it dropped the entry on December 2 after 37 days with no follow-up. Compact-Bench (arXiv 2610.31710) measured the cost across 14 summarizer models: model-written summaries keep at most 16.0% of recurring details against 79.1% for mechanical extraction, from the authors' abstract and unreplicated. The radar dropped mechanical extraction in place of model-written summaries, decision-model-scored compaction and append-only keyed context updates on December 2, each after 33 to 37 days with no follow-up. The context-saving tools measured so far report cost and not task success: Pensieve cut cost 18% on 72 tasks, and DuckDB's agent mode, since dropped from the radar, cut output tokens 59% with no change in total cost.
 
 Memory designs still favour files over a graph or a similarity store, and this week added three preprints that lean the same way. In Embeddings vs. Grep (Xue and co-authors), indexing whole files for BM25 shrinks dense retrieval's lead on curated queries from 0.121 to 0.034, and generate-then-grep leads dense retrieval by 0.081, though a per-query router missed its own preregistered criterion. GrepMem, an append-only log read by regex, reports 95 to 97% against at most 21% for lossy baselines, on the authors' numbers. All are unreplicated, and none shows a memory product losing. They sit beside Anthropic's own research post (November 6), where on a 350,000-file corpus wiki plus search scored 61% against 53% for search alone and the wiki "showed no clear gain" on one Harvey task, and beside the independent Memory Tax test (arXiv 2610.34073), where many of 12 dedicated memory systems scored below plain retrieval over raw chat history. The radar entry for plain file or raw-history retrieval as the baseline a store must beat moved again on November 23. mem0, Honcho and Mnemosyne were not in that test, and their numbers are vendor READMEs. Cognition's Agent Memory Repo stays at assess with no benchmark, and Databricks Agent Memory (Beta) shows 68.4% against 22.3% with no memory on 114 internal cases but 88.1% against 87.8% for full context on open benchmarks.
 
-Graph stores and registries are the entrants with the least evidence. Neo4j says Relate, an open-source embedded graph database for agents published November 11, installs with one command and answers in "submillisecond" time, with every number its own and no hardware or dataset stated. Graphiti 0.32.0 (November 23) removed the Kuzu driver and added a Relate driver plus group isolation: UUID operations now check the group, the one fact a multi-tenant Graphiti user should read. The radar holds Relate at hold, and Graphiti itself left the radar on November 16. Ben Hudson, an Atlan product leader writing a guest post that promotes Atlan's ai-registry project without disclosing it, argues skills and agent definitions need a registry combining npm's distribution with Apache Iceberg's open specification. Copies of one skill drift across Claude Code, Codex and Cursor, he says, but he offers no data and no evidence any harness will read a shared specification. It extends Atlan's Prukalpa Sankar's November 5 case, and the Vercel result (a compressed docs index scored 100% against 53% for a skill) cuts the other way.
+Graph stores and registries are the entrants with the least evidence. Neo4j says Relate, an open-source embedded graph database for agents published November 11, installs with one command and answers in "submillisecond" time, with every number its own and no hardware or dataset stated. Graphiti 0.32.0 (November 23) removed the Kuzu driver and added a Relate driver plus group isolation: UUID operations now check the group, the one fact a multi-tenant Graphiti user should read. The radar holds Relate at hold, and Graphiti itself left the radar on November 16. Ben Hudson, an Atlan product leader writing a guest post that promotes Atlan's ai-registry project without disclosing it, argues skills and agent definitions need a registry combining npm's distribution with Apache Iceberg's open specification. Copies of one skill drift across Claude Code, Codex and Cursor, he says, but he offers no data and no evidence any harness will read a shared specification. It extends Atlan's Prukalpa Sankar's November 5 case, and the Vercel result (a compressed docs index scored 100% against 53% for a skill) cuts the other way. AWS Context, generally available since December 1, builds a context graph of business terms, metric logic and rules over sources such as Amazon S3 and Redshift and serves it to agents over MCP tools. Ontologies, learning from agent feedback and the Snowflake and Databricks connections remain preview. Donald Farmer (TreeHive Strategy) warned in June that a graph that learns from agent interactions would replicate errors, and that critique is unanswered. AWS's figure that agents found the right dashboard 40% more often comes from an internal test with no method, and no independent accuracy test exists.
 
 Learn-from-past-runs designs stay unmeasured. Parcha Labs' AgentRun (open core, Apache-2.0) proposes notes, skills and workflows after a run and claims merchant classification fell from \$0.89 to \$0.12, with every number vendor-reported on 30 pull requests, so the radar holds it at watch. Setty, writing personally on Atlan's vendor-hosted Context and Chaos, argues a past decision is precedent, not authority, and her own judgment is the only benchmark for her prototype. Eighth Rank's reverse engineering of an undocumented on-device personal knowledge graph on every Mac is a deployed context graph with confidence scores and no user correction path. The Modern Web Guidance skills pack pairs with the placebo-controlled skill evaluation entry, where only 2 of 9 popular coding skills beat neutral text of the same length. Context updates are moving to append-only designs that keep the prompt cache (OpenCode 2.2.0, Pydantic AI 2.62.0 and 2.63.0, Claude Code 2.1.314), all first-party release notes with no measured saving. Treat every vendor-authored essay in this space as an argument, not a result.
 
+Two December 2 items bear on how much machinery an agent needs. Anthropic says MCP servers can now ship skills beside their tools, in public beta in Claude and Claude Code from November 24, with Claude loading a skill only when needed. The extension is Beta, its docs say digest matching is not a security boundary, and the radar holds it at assess. OpenAI's Agents SDK 1.0.0-alpha.3 (a prerelease of December 2) always runs Codex from the root and moves the old loop to `openai_agents.classic`, with no automatic migration. The Freehand preprint (December 1) gives a model a shell, memory and a usage meter and says it beats the Codex, Claude Code and Gemini first-party harnesses in all 11 settings at 49% lower cost. The authors built the winner and only the abstract was read, so the radar holds it at watch, and the Runta result that the best harness changes with the model cuts against one fixed design. Drew Breunig argues that models fill every gap in a prompt with the most typical choice. It is a usable frame for prompt under-specification, resting on one prompt and secondhand reports.
+
 ## Open questions
 
+- Does anyone test AWS Context independently, and does AWS answer Donald Farmer's warning that a graph learning from agent feedback would replicate errors?
+- Does the Freehand result (11 of 11 settings, 49% lower cost) hold when someone other than its authors runs it, given Runta's finding that the best harness changes with the model?
+- Does a skill shipped beside an MCP server's tools change task success against the same text in a skills folder?
 - Does any memory product beat a grep or BM25 baseline on a shared test, and do Embeddings vs. Grep and GrepMem replicate outside their authors?
 - Does the Memory Tax result hold once mem0, Honcho and Mnemosyne are tested?
 - Does anyone replicate Anthropic's wiki-plus-search gain (61% against 53%) outside Anthropic's own corpora, and does the "dreaming" pass catch the incorrect note it concedes can reach every session?
@@ -42,6 +47,18 @@ Learn-from-past-runs designs stay unmeasured. Parcha Labs' AgentRun (open core, 
 - Does Setty's three-gate precedent test hold on a real decision set with an outside reviewer, not her own judgments?
 - Flagged-risk state needs to survive displacement from an agent's context. The literature does not address it.
 - The coordinator pattern's re-run rule works for commands with exit codes. What is the equivalent check for a judgement call or a piece of prose?
+
+## 2026-12-02
+
+![[2026-12-02#^ep-aws-context-ga]]
+
+![[2026-12-02#^ac-skills-over-mcp]]
+
+![[2026-12-02#^ac-harness-thinner]]
+
+![[2026-12-02#^essay-breunig-irritants]]
+
+Source note: [[2026-12-02]]
 
 ## 2026-11-23
 
@@ -297,16 +314,19 @@ Source note: [[2026-09-03]]
 
 ## On the radar
 
-- `🟡 ASSESS` **Coordinator session with an external task board and re-run verification**. (was [[2026-09-22]]) [[2026-10-26]]
 - `🟡 ASSESS` **Agent Memory Repo (Cognition)**. (was [[2026-10-09]]) [[2026-11-16]]
 - `🟡 ASSESS` **Placebo-controlled skill evaluation**. (was [[2026-10-08]]) [[2026-11-16]]
-- `🟡 ASSESS` **Decision-model-scored context compaction (fast-jev-compaction)**. (was [[2026-09-23]]) [[2026-10-26]]
 - `🟡 ASSESS` **Plain file or raw-history retrieval as the baseline a dedicated memory store must beat**. (was [[2026-11-16]]) [[2026-11-23]]
-- `🟡 ASSESS` **Append-only, keyed context updates to keep the prompt cache**. [[2026-10-30]]
-- `◻️ WATCH` **Mechanical extraction in place of model-written summaries for context compaction**. [[2026-10-26]]
+- `🟡 ASSESS` **Skills over MCP**. [[2026-12-02]]
+- `🟡 ASSESS` **AWS Context**. (was dropped [[2026-11-06]]) [[2026-12-02]]
 - `◻️ WATCH` **AgentRun (Parcha Labs, open core, Apache-2.0)**. [[2026-11-16]]
+- `◻️ WATCH` **Minimal agent harness with a shell, memory and a usage meter (Freehand)**. [[2026-12-02]]
 - `🟠 HOLD` **Relate by Neo4j as an embedded agent graph store**. [[2026-11-23]]
-- `⚠️ CAUTION` **Context-compaction summaries as untrusted input**. (was [[2026-10-21]]) [[2026-10-26]]
+- `⚫ DROPPED` **Coordinator session with an external task board and re-run verification**. [[2026-09-22]], removed [[2026-12-02]]
+- `⚫ DROPPED` **Decision-model-scored context compaction (fast-jev-compaction)**. [[2026-09-23]], removed [[2026-12-02]]
+- `⚫ DROPPED` **Append-only, keyed context updates to keep the prompt cache**. [[2026-10-30]], removed [[2026-12-02]]
+- `⚫ DROPPED` **Mechanical extraction in place of model-written summaries for context compaction**. [[2026-10-26]], removed [[2026-12-02]]
+- `⚫ DROPPED` **Context-compaction summaries as untrusted input**. [[2026-10-21]], removed [[2026-12-02]]
 - `⚫ DROPPED` **Summary-tree memory view (OptChat recipe)**. [[2026-10-12]], removed [[2026-11-16]]
 - `⚫ DROPPED` **Shopify Helix checkpoint discipline**. [[2026-09-11]], removed [[2026-11-16]]
 - `⚫ DROPPED` **Graphiti / temporal knowledge graphs**. [[2026-09-11]], removed [[2026-11-16]]
@@ -318,6 +338,7 @@ Source note: [[2026-09-03]]
 - `⚫ DROPPED` **A shared-instruction-file standard that silently no-ops under common enterprise configurations**. [[2026-09-23]], removed [[2026-10-26]]
 - `⚫ DROPPED` **Single-vendor agent fleets**. [[2026-09-16]], removed [[2026-10-17]]
 - `⚫ DROPPED` **Context engineering**. [[2026-09-03]], removed [[2026-09-15]]
+- `⚫ DROPPED` **AWS Context**. [[2026-10-05]], removed [[2026-11-06]]
 
 ## Related
 

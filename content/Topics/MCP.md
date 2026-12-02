@@ -1,7 +1,7 @@
 ---
 type: topic
 tags: [topic, mcp]
-updated: 2026-11-23
+updated: 2026-12-02
 living: true
 ---
 
@@ -11,22 +11,25 @@ The protocol's move from a tool-calling spec to infrastructure: stateless core, 
 
 ## Where this stands
 
-The protocol is becoming governed infrastructure, and the newest evidence concerns events and retries. The current spec revision is still 2026-07-28: protocol-level sessions are gone, servers can be stateless, Tasks moved to an extension, and Enterprise-Managed Authorization is stable. On November 11 the maintainers moved specification releases to a six-month cadence, with the next on March 30, 2027. More than 10,000 public servers are active and the protocol sits in the Linux Foundation's Agentic AI Foundation, yet production use is thinly evidenced. The Events extension (SEP-3415) merged as final on November 19 and is listed as Beta, with poll, push and signed-webhook modes, none mandatory. ChatGPT supports webhook delivery only, and no SDK release carries the extension yet. WorkOS, an authentication vendor, warns that "an event subscription is a credential" whose time to live is your revocation window. Anthropic's always-on agents guide (November 13) names an event inbox as "the source of truth" with one active worker. The radar holds both the webhook-mode extension and the inbox pattern at assess, because every source is a vendor and no one reports running them in production.
+The protocol is becoming governed infrastructure, and the newest evidence concerns retries, skills and who may call a server. The current spec revision is still 2026-07-28: protocol-level sessions are gone, servers can be stateless, Tasks moved to an extension, and Enterprise-Managed Authorization is stable. On November 11 the maintainers moved specification releases to a six-month cadence, with the next on March 30, 2027. More than 10,000 public servers are active and the protocol sits in the Linux Foundation's Agentic AI Foundation, yet production use is thinly evidenced. The Events extension (SEP-3415) merged as final on November 19 and is listed as Beta, with poll, push and signed-webhook modes, none mandatory. ChatGPT supports webhook delivery only, and no SDK release carries the extension yet. WorkOS, an authentication vendor, warns that "an event subscription is a credential" whose time to live is your revocation window. Anthropic's always-on agents guide (November 13) names an event inbox as "the source of truth" with one active worker. The radar holds both the webhook-mode extension and the inbox pattern at assess, because every source is a vendor and no one reports running them in production. Two items on December 2 widen the surface. Google made eight Workspace servers generally available on November 24 and says agents must use them or the Workspace command-line tool from February 1, 2027, with a no-cost Standard tier and Scaled billing from April 1, 2027. Whether the public Gmail server can send is disputed: techstackups.com says it cannot, and one practitioner saw `send_message` listed and did not test it. That practitioner also reports that the servers share one OAuth client, so re-signing one revokes tokens for all. Anthropic says servers can now ship skills beside their tools, in public beta in Claude and Claude Code from November 24, with Claude loading a skill only when needed. The extension is itself Beta, which its docs say allows breaking changes, and a secondary count of 64 of 108 listed implementers following the spec is unverified. The radar holds the Workspace servers at trial with a caution and Skills over MCP at assess.
 
-The live gap is still retries. Issue 3394 covers a lost response on a mutating `tools/call` that re-runs the effect. It remained open on November 23 with no visible maintainer reply. Participants now favor non-normative guidance first and a separate retry-identity proposal later, after an earlier normative `idempotencyKey` pull request closed on August 23 "on policy grounds". A community test contract merged a pull request on November 22. The `double-take` tests found money moving twice in 70 of 600 trials across six payment toolkits and six models, and no toolkit put its own idempotency key on a money request. Those results are contributor-reported against local fakes. The radar entry for an idempotency key per external call moved again on November 23, and the practical read is unchanged: give your own mutating tools a stable operation key and durable result lookup. The Events extension does not close this gap.
+The live gap is still retries. Issue 3394 covers a lost response on a mutating `tools/call` that re-runs the effect. It was closed and reopened on November 28 with no fix. Participants now favor non-normative guidance first and a separate retry-identity proposal later, after an earlier normative `idempotencyKey` pull request closed on August 23 "on policy grounds". A community test contract merged a pull request on November 22. The `double-take` tests found money moving twice in 70 of 600 trials across six payment toolkits and six models, and no toolkit put its own idempotency key on a money request. Those results are contributor-reported against local fakes. The radar entry for an idempotency key per external call moved again on December 2, and the practical read is unchanged: give your own mutating tools a stable operation key and durable result lookup. The Events extension does not close this gap. Open maintainer drafts would move Tasks into the core protocol (target September 2027), require HTTPS for endpoints that accept tokens and validate the `Host` header against DNS rebinding, so security fixes are catching up with the SDKs while this gap stays open.
 
-Governance is the dominant commercial shape. Snowflake's Cortex AI Gateway (generally available since November 3) enforces policy per tool call, and its dynamic routing is only "private preview soon". Databricks registers an MCP service as a Terraform-managed catalog object and ships its Genie One server through Unity Gateway with permissions checked per request. AWS's Bedrock AgentCore Gateway is a managed MCP server, and Eon and MoEngage report the policy-size and tool-count walls it hits. Uber published a gateway design hosting over 800 servers and 5,000 tools, every tool disabled until its owner enables it. GitHub's Copilot default makes MCP access an org-wide toggle, and a coarse on/off switch and per-call enforcement are different controls that the spec addresses in neither case. The radar dropped Runlayer, the gateway tied to the identity provider, on November 23 because its traction was vendor-reported and no news arrived in 33 days.
+Governance is the dominant commercial shape. Snowflake's Cortex AI Gateway (generally available since November 3) enforces policy per tool call, and its dynamic routing is only "private preview soon". Databricks registers an MCP service as a Terraform-managed catalog object and ships its Genie One server through Unity Gateway with permissions checked per request. AWS's Bedrock AgentCore Gateway is a managed MCP server, and Eon and MoEngage report the policy-size and tool-count walls it hits. Uber published a gateway design hosting over 800 servers and 5,000 tools, every tool disabled until its owner enables it. GitHub's Copilot default makes MCP access an org-wide toggle, and a coarse on/off switch and per-call enforcement are different controls that the spec addresses in neither case. The radar dropped Runlayer, the gateway tied to the identity provider, on November 23 because its traction was vendor-reported and no news arrived in 33 days. It dropped the Databricks Genie One server on December 2 after 37 days with no follow-up.
 
-Evidence keeps pointing at servers, not agents, as the weak surface. The official Python client had an OAuth flaw that let a hostile server capture credentials, and Pydantic AI fixed MCP tokens leaking into traces in 2.58.0. Two single-author projects report that tool definitions change silently, which supports pinning and diffing manifests, now with first-party backing from the maintainers' local-server guide ("the transport is not a sandbox") and Microsoft Agent Framework origin pinning. A proposal to make clients pin tool descriptions closed for process on October 26, and a prototype digest is being revived under SEP-1766. The radar dropped three usage-pattern entries on November 23 after 33 to 37 days with no follow-up: code-mode composition, the skill plus command-line alternative to a server (one self-run benchmark), and MCP agent identity through Workload Identity Federation and DPoP, for which no specification or SDK release appeared. MCP also carries curated meaning: a context layer over a semantic layer, exposed through MCP, is the consolidating architecture across several vendors, and the radar entry moved on November 23 to add Databricks' vendor-run benchmark and Collate's Ontology Studio with its read-only MCP server.
+Evidence keeps pointing at servers, not agents, as the weak surface. The official Python client had an OAuth flaw that let a hostile server capture credentials, and Pydantic AI fixed MCP tokens leaking into traces in 2.58.0. Two single-author projects report that tool definitions change silently, which supports pinning and diffing manifests, now with first-party backing from the maintainers' local-server guide ("the transport is not a sandbox") , Microsoft Agent Framework origin pinning and the Skills over MCP per-file SHA-256 digest manifest, whose approval binds to the file list but which its docs say is not a security boundary. StackOne's Guillaume Lebedel says approving a server now also means approving what it tells the agent to do. A proposal to make clients pin tool descriptions closed for process on October 26, and a prototype digest is being revived under SEP-1766. The radar dropped three usage-pattern entries on November 23 after 33 to 37 days with no follow-up: code-mode composition, the skill plus command-line alternative to a server (one self-run benchmark), and MCP agent identity through Workload Identity Federation and DPoP, for which no specification or SDK release appeared. MCP also carries curated meaning: a context layer over a semantic layer, exposed through MCP, is the consolidating architecture across several vendors, and the radar entry moved on November 23 to add Databricks' vendor-run benchmark and Collate's Ontology Studio with its read-only MCP server, and again on December 2 for AWS Context. AWS says it builds a context graph of business terms, metric logic and rules and serves it to agents over MCP tools, generally available since December 1. Ontologies, learning from agent feedback and the Snowflake and Databricks connections remain preview, and AWS's figure that agents found the right dashboard 40% more often comes from an internal test with no method.
 
 ## Open questions
 
-- Does an MCP maintainer answer issue 3394, and does non-normative guidance or a separate retry-identity proposal follow, now that `double-take` shows money moving twice in 70 of 600 trials?
+- Does anyone test AWS Context independently, and does AWS answer Donald Farmer's June warning that a graph learning from agent interactions would replicate errors?
+- Does Google settle whether the public Gmail server can send, and does it stop one re-signed server from revoking tokens for all of them?
+- Does Anthropic's Skills over MCP extension leave Beta without breaking changes, and does an independent count confirm how many implementers follow it?
+- Does an MCP maintainer fix issue 3394, closed and reopened on November 28, or does non-normative guidance or a separate retry-identity proposal follow, now that `double-take` shows money moving twice in 70 of 600 trials?
 - Does any toolkit add its own idempotency key or an "outcome unknown" result?
 - Does any SDK release carry the Events extension, and does anyone report running it in production?
 - Does WorkOS's point that an event subscription is a credential become guidance on expiry and revocation?
 - Does the working group define what a client pins, the description only or the full tool definition including `inputSchema`, and does SEP-1766 advance on a six-month cadence?
-- Does the March 30, 2027 release carry anything for retries, identity or Events, or only maintenance?
+- Does the March 30, 2027 release carry anything for retries, identity or Events, or only maintenance, and do the drafts for core Tasks (target September 2027), HTTPS on token endpoints and `Host` header validation land?
 - Does MoEngage or another gateway operator publish tool-selection accuracy for a `search_tools` meta-tool, and does it beat a full tool list?
 - Does any publisher other than one commenter report the share of changed tools that changed `inputSchema`?
 - Does NVIDIA publish an accuracy table for Auto Ontology, and does its ingestion service gain authentication?
@@ -40,7 +43,21 @@ Evidence keeps pointing at servers, not agents, as the weak surface. The officia
 - How does code-composed tool calling compare with plain calls on cost, turns and failure rate, and can per-call policy reach nested calls?
 - Does Snowflake move Cortex AI Gateway routing to public preview with a customer measurement on a real workload?
 - MCP does not say how much tool metadata and output reaches the model, so full schemas compete for context. This is a direct token-cost problem.
-- Server count is not usage, and production adoption remains thinly evidenced.
+- Server count and SDK downloads are not usage, since the project's figure of over 5 billion counts automated installs, and production adoption remains thinly evidenced.
+
+## 2026-12-02
+
+![[2026-12-02#^headline-workspace-mcp]]
+
+![[2026-12-02#^ac-google-workspace-mcp]]
+
+![[2026-12-02#^ac-skills-over-mcp]]
+
+![[2026-12-02#^ac-mcp-pipeline]]
+
+![[2026-12-02#^ep-aws-context-ga]]
+
+Source note: [[2026-12-02]]
 
 ## 2026-11-23
 
@@ -354,17 +371,20 @@ Source note: [[2026-09-03]]
 
 ## On the radar
 
-- `🔵 TRIAL` **Idempotency key per external call for mutating MCP tools**. (was [[2026-11-16]]) [[2026-11-23]]
+- `🔵 TRIAL` **Idempotency key per external call for mutating MCP tools**. (was [[2026-11-23]]) [[2026-12-02]]
 - `🔵 TRIAL` `⚠️` **Snowflake Cortex AI Gateway**. (was [[2026-11-06]]) [[2026-11-23]]
 - `🔵 TRIAL` **Databricks Unity Gateway API**. (was [[2026-10-21]]) [[2026-11-23]]
-- `🔵 TRIAL` **Databricks Genie One MCP server**. (was [[2026-09-25]]) [[2026-10-26]]
 - `🔵 TRIAL` `⚠️` **Amazon Bedrock AgentCore Gateway**. (was [[2026-10-21]]) [[2026-11-23]]
 - `🔵 TRIAL` **AgentCore Gateway dimensional rate limits**. (was [[2026-10-21]]) [[2026-11-23]]
-- `🟡 ASSESS` **Pin-and-diff MCP tool manifests**. (was [[2026-10-08]]) [[2026-10-26]]
-- `🟡 ASSESS` **Context layer over semantic layer, exposed to agents via MCP**. (was [[2026-11-16]]) [[2026-11-23]]
-- `🟡 ASSESS` **Append-only, keyed context updates to keep the prompt cache**. [[2026-10-30]]
-- `🟡 ASSESS` **MCP Events extension (SEP-3415), webhook mode**. (was [[2026-10-21]]) [[2026-11-23]]
+- `🔵 TRIAL` `⚠️` **Google Workspace MCP servers and Workspace command-line tool**. [[2026-12-02]]
+- `🟡 ASSESS` **Pin-and-diff MCP tool manifests**. (was [[2026-10-26]]) [[2026-12-02]]
+- `🟡 ASSESS` **Context layer over semantic layer, exposed to agents via MCP**. (was [[2026-11-23]]) [[2026-12-02]]
+- `🟡 ASSESS` **MCP Events extension (SEP-3415), webhook mode**. (was [[2026-11-23]]) [[2026-12-02]]
 - `🟡 ASSESS` **Event inbox with a single active worker as the source of truth for always-on agents**. [[2026-11-23]]
+- `🟡 ASSESS` **Skills over MCP**. [[2026-12-02]]
+- `🟡 ASSESS` **AWS Context**. (was dropped [[2026-11-06]]) [[2026-12-02]]
+- `⚫ DROPPED` **Databricks Genie One MCP server**. [[2026-09-25]], removed [[2026-12-02]]
+- `⚫ DROPPED` **Append-only, keyed context updates to keep the prompt cache**. [[2026-10-30]], removed [[2026-12-02]]
 - `⚫ DROPPED` **Code-mode MCP composition (Pi Codemode, OpenCode Code Mode)**. [[2026-10-09]], removed [[2026-11-23]]
 - `⚫ DROPPED` **Runlayer**. [[2026-10-21]], removed [[2026-11-23]]
 - `⚫ DROPPED` **Skill plus plain command-line tools in place of an MCP server (leanrea)**. [[2026-10-21]], removed [[2026-11-23]]
@@ -376,6 +396,7 @@ Source note: [[2026-09-03]]
 - `⚫ DROPPED` **BM25-first skill and tool retrieval (SkillSeek)**. [[2026-10-02]], removed [[2026-11-06]]
 - `⚫ DROPPED` **MCP error messages that name the next tool call**. [[2026-09-29]], removed [[2026-10-30]]
 - `⚫ DROPPED` **Datamimic deterministic synthetic test data over MCP**. [[2026-09-16]], removed [[2026-10-17]]
+- `⚫ DROPPED` **AWS Context**. [[2026-10-05]], removed [[2026-11-06]]
 
 ## Related
 

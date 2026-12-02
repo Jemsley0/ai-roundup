@@ -1,7 +1,7 @@
 ---
 type: topic
 tags: [topic, token-cost, model-routing]
-updated: 2026-11-23
+updated: 2026-12-02
 living: true
 ---
 
@@ -11,16 +11,20 @@ What actually drives the cost of running agents, which interventions survive ind
 
 ## Where this stands
 
-A cost intervention is credible only if it reduces calls, output or re-sent context. Shrinking one input channel's bytes fails the test, which is why terminal-output compression was dropped after benchmarks showed it made coding 1 to 17 percent more expensive. The October measurements point the same way: Pensieve cut tool calls 43% and cost 18% on 72 tasks, with one model and four repos, and the Terse plugin cut total cost only 2% because thinking tokens roughly doubled. None reports task success. The dominant driver is still quadratic context accumulation: a 10-step agent loop costs roughly 23x a single pass and a 20-step loop about 85x. Prompt caching is the largest single lever, near 90 percent below uncached input, and Sonnet 5.5 cache reads on Bedrock fell 50% to \$0.10 per million tokens from October 7. OpenAI's 12-hour prompt caching writes at 2.5 times the input price, so a cache now has a write premium to net against the read saving.
+A cost intervention is credible only if it reduces calls, output or re-sent context. Shrinking one input channel's bytes fails the test, which is why terminal-output compression was dropped after benchmarks showed it made coding 1 to 17 percent more expensive. The October measurements point the same way: Pensieve cut tool calls 43% and cost 18% on 72 tasks, with one model and four repos, and the Terse plugin cut total cost only 2% because thinking tokens roughly doubled. None reports task success. The dominant driver is still quadratic context accumulation: a 10-step agent loop costs roughly 23x a single pass and a 20-step loop about 85x. Prompt caching is the largest single lever, near 90 percent below uncached input, and Sonnet 5.5 cache reads on Bedrock fell 50% to \$0.10 per million tokens from October 7. OpenAI's 12-hour prompt caching writes at 2.5 times the input price, so a cache now has a write premium to net against the read saving. Requesty, an AI gateway vendor, says Claude users lost 23.1% of their bill to rebuilding prompt caches after pauses, against 9.3% for GPT, but the figure is vendor-reported and contested. An Anthropic employee on Hacker News says it includes breaks over 30 minutes that expire both caches, and the defensible row is 5 to 30 minute pauses: 15.2% against 0.8%.
 
-Cheap-model routing is the one behavioural pattern at adopt, and its ring stands on the original Spotify Portal evidence. The gateway is becoming where model choice is argued with traffic data. Databricks says traffic from more than 10,000 companies on its Unity Gateway shows single-provider use falling from about 64% in July to 28% by November 2, and open-weight token share rising from 7.3% to 30.9% (vendor-reported). The sample is firms that already chose a gateway, so some of the fall is selection. The firmer result is the cost spread: median user spend of \$2.49 against \$699.74 at the 99th percentile, which argues for per-user quotas over one shared cap. Databricks (Unity Gateway Insights, November 18) and LiteLLM (Lens Profiles, November 19) both turn agent traces plus gateway spend into task-level cost reports, and both publish only self-estimated or illustrative numbers: Databricks estimates seven small MCP server bugs wasted \$499K in tokens, and LiteLLM labels its figures "Illustrative demo data". No one has shown that discovered task categories stay stable enough to compare models. Databricks' Smart Router claims a cut of more than 30% in average task cost with no method, and AWS AgentCore Gateway falls back to another target when throttled, but each attempt bills as a gateway invocation and the caller cannot see which destination answered.
+Cheap-model routing is the one behavioural pattern at adopt, and its ring stands on the original Spotify Portal evidence. The gateway is becoming where model choice is argued with traffic data. Databricks says traffic from more than 10,000 companies on its Unity Gateway shows single-provider use falling from about 64% in July to 28% by November 2, and open-weight token share rising from 7.3% to 30.9% (vendor-reported). The sample is firms that already chose a gateway, so some of the fall is selection. The firmer result is the cost spread: median user spend of \$2.49 against \$699.74 at the 99th percentile, which argues for per-user quotas over one shared cap. Databricks (Unity Gateway Insights, November 18) and LiteLLM (Lens Profiles, November 19) both turn agent traces plus gateway spend into task-level cost reports, and both publish only self-estimated or illustrative numbers: Databricks estimates seven small MCP server bugs wasted \$499K in tokens, and LiteLLM labels its figures "Illustrative demo data". No one has shown that discovered task categories stay stable enough to compare models. Databricks' Smart Router claims a cut of more than 30% in average task cost with no method, and AWS AgentCore Gateway falls back to another target when throttled, but each attempt bills as a gateway invocation and the caller cannot see which destination answered. AWS entered the model gateway market on December 1 with Bedrock Gateway (gated preview), which sets dollar limits per user, group or role and stops requests "before they reach a model". AWS says smart routing gives "comparable quality" at 40 to 50% lower cost and names no method. AWS Billing's new AI budgets hard-stop only Bedrock and only per account, so only the gateway has a per-user stop, and LiteLLM admits its own budgets are not a strict hard stop. The radar holds Bedrock Gateway at watch.
 
 Spend caps need a correction. The November 6 edition said Cortex AI Gateway budget actions take up to eight hours. Snowflake's cost-management page says budget evaluation is periodic, so spend can pass a threshold before an action runs, up to 6.5 hours, or one hour with the low-latency option, while quota blocks apply within minutes. Only per-user quotas block, so test overshoot on a looping agent before relying on a budget as a cap; the radar entry moved on November 23. Decision models are the newest cost claim. Amazon says its Strands Decider replaced Claude Sonnet 4.6 on a 20-label ticket-routing job "just as well at 98% less cost", at about \$0.0222 a ticket against \$0.0005, with no volume or accuracy figure, and Google shipped a Gemini Decisions API at \$0.10 per million input tokens. Both are vendor numbers, and the useful part is Amazon's live three-way switch with a 45-second rollback. The fitted-threshold delegation preprint (agents 81.1 to 89.0 percent cheaper, but only with a threshold fitted on the agent's own trajectories, and 19.0 points lost unfitted) left the radar on November 23 after 37 days with no follow-up.
 
-Model terms keep changing, and list price again says little about cost per task. OpenAI released GPT-6.2 Astra at \$8 input and \$40 output per million tokens and GPT-6.2 Sol at \$2 and \$10 on November 17, as reported by aiweekly.co, because the first-party page was not reachable. Google released Gemini 4 Neon on November 18 at \$3 and \$15 (vendor-reported). Anthropic's Claude Fable 5.2 and the restricted Mythos 5.2 launched November 9 at \$8 and \$40, and on Bedrock refusals return HTTP 200, Fable 5.2 requires `aws_review` data retention, output burndown against quota is 10x for Fable 5.2 and 2.5x for Mythos 5.2, and neither supports In-Region routing (assess). Gemini 4 Carbon costs \$2 and \$10 until November 30, then \$4 and \$20. Haiku 5.5 (trial, with caution) lists at \$0.10 and \$0.50 up to 100,000 prompt tokens, counts about 30% more tokens, and measured near three times GPT-6 Luna per task. GPT-6.1 Terra on Bedrock adds a 10% In-Region fee and a 10x output burndown, and DeepSeek V4.1 Flash stays at trial. Artificial Analysis put Sonnet 5.5 near \$7.60 per task, and Gemini 4 Argon spends 62,000 output tokens per task against 27,000 for GPT-6 Astra. Cost checks belong at the chosen thinking effort, not at list price. Other spend data remains averages and self-reports: Ramp says company AI token spend grew 8.9% while token volume rose 37.1%, and dbt State at \$0.094 per daily active target table counts each skipped test as a table.
+Model terms keep changing, and list price again says little about cost per task. OpenAI released GPT-6.2 Astra at \$8 input and \$40 output per million tokens and GPT-6.2 Sol at \$2 and \$10 on November 17, as reported by aiweekly.co, because the first-party page was not reachable. Google released Gemini 4 Neon on November 18 at \$3 and \$15 (vendor-reported). Anthropic's Claude Fable 5.2 and the restricted Mythos 5.2 launched November 9 at \$8 and \$40, and on Bedrock refusals return HTTP 200, Fable 5.2 requires `aws_review` data retention, output burndown against quota is 10x for Fable 5.2 and 2.5x for Mythos 5.2, and neither supports In-Region routing (assess). Gemini 4 Carbon costs \$2 and \$10 until November 30, then \$4 and \$20. Haiku 5.5 (trial, with caution) lists at \$0.10 and \$0.50 up to 100,000 prompt tokens, counts about 30% more tokens, and measured near three times GPT-6 Luna per task. GPT-6.1 Terra on Bedrock adds a 10% In-Region fee and a 10x output burndown, and the radar dropped it on December 2 after 33 days with no follow-up, while DeepSeek V4.1 Flash stays at trial. Artificial Analysis put Sonnet 5.5 near \$7.60 per task, and Gemini 4 Argon spends 62,000 output tokens per task against 27,000 for GPT-6 Astra. Cost checks belong at the chosen thinking effort, not at list price. Amazon released Ergo, its first open-weight model, on December 1 at \$1 input and \$3 output per million tokens on Bedrock, per CNBC citing vendor figures. Google's Antigravity command-line tool billed custom agents at exactly 4 times the Gemini quota per token, per a GitHub issue. Google called that intentional on November 27, then reverted it on November 30. Other spend data remains averages and self-reports: Ramp says company AI token spend grew 8.9% while token volume rose 37.1%, its data lead advises a \$1,000-a-month soft cap per engineer, and automated sessions rose from 12% to 58% of its Inspect agent's cost (per The Pragmatic Engineer, December 1, all Ramp's figures), and dbt State at \$0.094 per daily active target table counts each skipped test as a table. Zipher says its agents cut customer data-workload cost 40 to 60%, with no baseline, sample or method, and its one named-customer range (Hertz, 25 to 40%) sits below the headline. The radar holds it at watch.
 
 ## Open questions
 
+- Does Amazon publish a method for Bedrock Gateway's 40 to 50% smart-routing saving, and does its per-user dollar stop hold once the gateway leaves gated preview?
+- Does Requesty publish the pause-length split behind its 23.1% against 9.3% cache-rebuild figures, and does the 5 to 30 minute row (15.2% against 0.8%) replicate?
+- Does Zipher publish a baseline and method for its 40 to 60% workload-cost cut?
+- What does Amazon's Ergo cost per task at the chosen effort, beyond its \$1 input and \$3 output list price per million tokens?
 - Does a measured overshoot test show how far past a per-user quota or a budget a looping agent runs on Cortex AI Gateway, given evaluation that can lag up to 6.5 hours?
 - Does Databricks publish the method behind its gateway sample, and does the fall in single-provider use hold outside firms that already chose a gateway?
 - Do Unity Gateway Insights or Lens Profiles publish real, non-illustrative task-category figures, and do the categories stay stable enough to compare models?
@@ -30,7 +34,7 @@ Model terms keep changing, and list price again says little about cost per task.
 - Does Gemini 4 Carbon's price doubling on November 30 change the routing choice, and does Qwen4-Max-Preview get a pay-per-token price?
 - Does Devin publish numeric quotas for its plans, and what does SWE-2 cost per task once the free period for self-serve plans ends on November 30?
 - Does Anthropic ship the cheaper `agent_summary` mode or an off switch, and does an audit settle 2% against 16.4% of spend?
-- Does the Ramp pattern of spend growth well below token growth hold in a sample with a stated method?
+- Does the Ramp pattern of spend growth well below token growth, and its advice of a \$1,000-a-month soft cap per engineer, hold in a sample with a stated method?
 - Does Terra's cost per task still beat the current cheap tier once the 10% In-Region fee and the 10x output burndown are counted?
 - Does Databricks publish a method, task set and quality measure for the Smart Router's claimed 30% cost cut?
 - What failover latency does AgentCore Gateway add when a primary is throttled, and how do callers audit which destination answered?
@@ -42,6 +46,22 @@ Model terms keep changing, and list price again says little about cost per task.
 - Do hard spending caps by default become standard on usage-billed services, and what do revenue-critical applications do instead?
 - Does anyone publish a measured dbt State bill, with skipped tests counted, for a test-heavy project?
 - The token-inflation audit has been run once, by its authors, against unnamed providers. Nobody has reproduced it or published an output-length commitment.
+
+## 2026-12-02
+
+![[2026-12-02#^ep-bedrock-gateway]]
+
+![[2026-12-02#^pr-requesty-cache]]
+
+![[2026-12-02#^pr-antigravity-quota]]
+
+![[2026-12-02#^sdlc-ramp]]
+
+![[2026-12-02#^tert-ergo]]
+
+![[2026-12-02#^tool-zipher]]
+
+Source note: [[2026-12-02]]
 
 ## 2026-11-23
 
@@ -362,9 +382,11 @@ Source note: [[2026-09-08]]
 - `🔵 TRIAL` `⚠️` **Snowflake Cortex AI Gateway**. (was [[2026-11-06]]) [[2026-11-23]]
 - `🔵 TRIAL` **DeepSeek V4.1 Flash**. (was [[2026-10-12]]) [[2026-11-16]]
 - `🔵 TRIAL` `⚠️` **Claude Haiku 5.5 as the subagent and compaction tier**. (was [[2026-10-08]]) [[2026-11-16]]
-- `🔵 TRIAL` `⚠️` **GPT-6.1 Terra on Bedrock**. [[2026-10-30]]
-- `🟡 ASSESS` `⚠️` **Claude Fable 5.2 on Bedrock**. [[2026-11-16]]
+- `🟡 ASSESS` `⚠️` **Claude Fable 5.2 on Bedrock**. (was [[2026-11-16]]) [[2026-12-02]]
 - `🟡 ASSESS` `⚠️` **TypeSafe Jev and the System One decision-model class**. (was [[2026-10-17]]) [[2026-11-16]]
+- `◻️ WATCH` **Amazon Bedrock Gateway (gated preview)**. [[2026-12-02]]
+- `◻️ WATCH` **Zipher (paid)**. [[2026-12-02]]
+- `⚫ DROPPED` **GPT-6.1 Terra on Bedrock**. [[2026-10-30]], removed [[2026-12-02]]
 - `⚫ DROPPED` **Fitted-threshold delegation to a decision model inside an agent loop (Strands DecisionModel, JevAgentHarness)**. [[2026-10-17]], removed [[2026-11-23]]
 - `⚫ DROPPED` **Laminar flow-1 trace-error detection**. [[2026-10-21]], removed [[2026-11-23]]
 - `⚫ DROPPED` **Snowflake dynamic model routing**. [[2026-09-16]], removed [[2026-11-16]]

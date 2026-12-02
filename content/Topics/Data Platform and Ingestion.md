@@ -1,7 +1,7 @@
 ---
 type: topic
 tags: [topic, data-platform, dbt, snowflake, databricks, bedrock]
-updated: 2026-11-23
+updated: 2026-12-02
 living: true
 ---
 
@@ -11,16 +11,22 @@ Movement in the warehouse and transformation layer: Snowflake's and Databricks' 
 
 ## Where this stands
 
-Both major warehouses have moved the agent problem inside the warehouse, and the evidence is architectural. Databricks' Genie One MCP server is generally available through Unity Gateway with Unity Catalog permissions checked per request. Snowflake's Cortex AI Gateway reached general availability for inference, observability and cost management on November 3, enforces policy per tool call across 100-plus MCP servers, and has dynamic routing only in "private preview soon". The earlier "eight hours" figure for its budget actions needs a correction: Snowflake's cost-management page says budget evaluation is periodic, so spend can pass a threshold before an action runs, up to 6.5 hours, or one hour with the low-latency option, and only per-user quotas block. The radar entry moved on November 23, and the practical read is to test overshoot before relying on a budget as a cap. AWS's Bedrock AgentCore Gateway is generally available and priced per call, with cost spread across several separate meters, and its dimensional rate limits (with `rate=0` as a kill switch) are documented to fail open, so they are not a security boundary. AgentCore Runtime V2 is the default for new runtimes, with vendor-reported startup figures and one independent test that predates the switch. The radar dropped Snowflake dynamic routing, Optima Clustering, Adaptive Warehouses, DuckLake, dlt, Monte Carlo Agent Observability and DuckDB agent mode on November 16. Nobody has compared what each gateway can stop.
+Both major warehouses have moved the agent problem inside the warehouse, and the evidence is architectural. Databricks' Genie One MCP server is generally available through Unity Gateway with Unity Catalog permissions checked per request, and the radar dropped its entry on December 2 after 37 days with no follow-up. Snowflake's Cortex AI Gateway reached general availability for inference, observability and cost management on November 3, enforces policy per tool call across 100-plus MCP servers, and has dynamic routing only in "private preview soon". The earlier "eight hours" figure for its budget actions needs a correction: Snowflake's cost-management page says budget evaluation is periodic, so spend can pass a threshold before an action runs, up to 6.5 hours, or one hour with the low-latency option, and only per-user quotas block. The radar entry moved on November 23, and the practical read is to test overshoot before relying on a budget as a cap. AWS's Bedrock AgentCore Gateway is generally available and priced per call, with cost spread across several separate meters, and its dimensional rate limits (with `rate=0` as a kill switch) are documented to fail open, so they are not a security boundary. AgentCore Runtime V2 is the default for new runtimes, with vendor-reported startup figures and one independent test that predates the switch. The radar dropped Snowflake dynamic routing, Optima Clustering, Adaptive Warehouses, DuckLake, dlt, Monte Carlo Agent Observability and DuckDB agent mode on November 16. Nobody has compared what each gateway can stop.
 
-The semantic layer keeps moving, and the newest result is about definitions. Databricks says agents plus a governed metric layer lift Genie One accuracy from 64% on tables alone to 95%, on a fictional insurer and 125 questions (vendor-run), and that agents kept an old metric formula in 92% of answers outside Genie One after the metric changed. Genie Ontology is generally available at 91% against 45% and 58% on an invented workspace, and the radar holds it at watch pending a reviewable change log. Snowflake made semantic view materializations generally available (November 11) and put many-to-many relationships in preview (November 13), each with a carve-out: rewrites apply only to Semantic SQL, and `CREATE OR REPLACE SEMANTIC VIEW` drops every materialization. Apache Ossie moved up to assess on November 16 because Snowflake, NVIDIA Auto Ontology and Zoho now name it, though the spec has no release. Semantic Studio is at trial, and Business Ontology inside Horizon Context is "soon" with no date. Collate launched Ontology Studio on November 17 with a read-only MCP server. The radar dropped Microsoft Fabric IQ Ontology on November 23, and Bedrock Managed Knowledge Base agentic retrieval left the radar the same day with no same-corpus comparison after 33 days.
+The engine layer gained several more vendor-claimed moves on December 1 and 2. AWS put Amazon Athena "powered by DuckDB" in preview, with EMR and Redshift to follow in 2027, and says it runs up to 2x faster and costs up to 50% less than engine version 3. AWS publishes no method, and the cost comparison sets two billing models against each other: \$5 per terabyte scanned against \$0.35 per data processing unit hour with no scan charge, and the preview does not enforce the per-query scan cap. Tables in Lake Formation-registered locations are unsupported and engine version 3 cannot read format version 3 Iceberg tables, so the radar holds it at assess with a caution, and no one has tested it independently. Databricks says a Lakebase read replica is a second compute on the same storage, takes seconds to create, needs no extra storage and suspends after 5 minutes idle, with no benchmark, replication lag or availability status. Embeddable's Mason, an open-core Postgres replica that syncs into DuckDB and calls itself a prototype, says it answers 94% of 8,352 test queries exactly as Postgres does against 23% for plain DuckDB, and Zipher says its agents cut data-workload cost 40 to 60%. Both sets of figures are vendor-run with no independent test, and the radar holds both at watch.
 
-Transformation is where the cost lever sits, and the bill is now part of the story. dbt State, now at adopt with a caution, skips or clones unchanged nodes on dbt v1.7 through v2.0 at \$0.094 per daily active target table, counting each skipped test as a table, and nobody has published a measured bill. dbt v2.0 is at trial with a caution: `dbt` 2.0.9 reached PyPI with no changelog and no tag, so pin the exact version. dbt 2.0.11 (November 3) renames `--run-cache-mode` to `--state-mode` and ignores `flags:` in installed packages, `dbt` 2.x has had no release since, and 1.13.0rc1 was yanked, so ignore the 1.13 line until a final release. Dagster 1.13.30 (November 12) dropped Python 3.10, as `snowflake-connector-python` 4.8.1 did on October 26, so continuous integration and container images need Python 3.11 or later. Databricks says Genie ZeroOps is in public beta after seeing more than 80,000 customer pipeline issues, with "over half" needing company-specific knowledge to fix, and gives no resolution rate, time saved or price. Databricks and Snowflake now describe the same loop, an agent that reads lineage and logs and opens a pull request for a person to review, and Snowflake's under-16-minutes claim is self-reported. Databricks also says agent-written Spark Declarative Pipelines used about 34 times less compute across 528 builds, yet its table shows more silent wrong-output bugs (85 of 264 against 73 of 264). Databricks SQL AI Functions stop working below Runtime 17.3 LTS from February 1, 2027.
+The semantic layer keeps moving, and the newest result is about definitions. Databricks says agents plus a governed metric layer lift Genie One accuracy from 64% on tables alone to 95%, on a fictional insurer and 125 questions (vendor-run), and that agents kept an old metric formula in 92% of answers outside Genie One after the metric changed. Genie Ontology is generally available at 91% against 45% and 58% on an invented workspace, and the radar holds it at watch pending a reviewable change log. Snowflake made semantic view materializations generally available (November 11) and put many-to-many relationships in preview (November 13), each with a carve-out: rewrites apply only to Semantic SQL, and `CREATE OR REPLACE SEMANTIC VIEW` drops every materialization. Apache Ossie moved up to assess on November 16 because Snowflake, NVIDIA Auto Ontology and Zoho now name it, though the spec has no release. Semantic Studio is at trial, and Business Ontology inside Horizon Context is "soon" with no date. Collate launched Ontology Studio on November 17 with a read-only MCP server, and its docs now label it Beta. Snowflake's docs say Business Ontology is private preview "to selected accounts". Both statuses come from vendor docs alone. The radar dropped Microsoft Fabric IQ Ontology on November 23, and Bedrock Managed Knowledge Base agentic retrieval left the radar the same day with no same-corpus comparison after 33 days.
 
-Access control and silent behaviour changes remain the practical risk. Snowflake's bundle 2026_07 is enabled by default in the 10.37 release: owner-executed ownership transfers need the target role active or `MANAGE GRANTS`, new string columns get corrected byte lengths, and Information Schema views honour inherited grants. Admins can disable it until a "Generally Enabled" release Snowflake has not dated. The radar dropped the inherited-grants entry on November 23, though the object-level caveat stays in the October 17 note. Snowflake also put temporary role grants in preview, made per-user quota overrides generally available and put a `PLAN` privilege on DCM Projects in preview, and `PLAN` runs with the owner role's privileges, so a PLAN-only role can read definitions of objects it cannot otherwise access. DuckDB 2.0 LTS ships a one-way default storage format that DuckDB below 2.0 cannot read, with 114 issues in five days by October 26, so hold writers on 1.5 until 2.0.1. Snowflake's connector 5.0.0 went stable with 30-plus breaking changes, and `dbt-snowflake` 1.12.5 now allows connector versions below 6.0.0 with no test evidence for 5.x. Dagster 1.13.26 makes `dbt-core` an extra of `dagster-dbt`, and installing `dbt-core` beside Fusion's `dbt` package makes both overwrite each other with no pip error. Prefect said on July 13 it is acquiring Dagster Labs, and no closing notice has appeared. Onehouse's Lakegres, a vector search served from an index stored inside Hudi and Iceberg tables, claims 79 milliseconds warm median against 582 for Databricks AI Search on 1 billion vectors, from one vendor-run dataset that did not measure continuous index maintenance. The radar dropped Databricks Lakebase Search, `pg_vectorsearch`, the Iceberg v2 to v3 in-place upgrade, `interactive_table` and the Airflow Common AI provider on November 23 after 33 to 37 days with no follow-up.
+Transformation is where the cost lever sits, and the bill is now part of the story. dbt State, now at adopt with a caution, skips or clones unchanged nodes on dbt v1.7 through v2.0 at \$0.094 per daily active target table, counting each skipped test as a table, and nobody has published a measured bill. dbt v2.0 is at trial with a caution: `dbt` 2.0.9 reached PyPI with no changelog and no tag, so pin the exact version. dbt 2.0.11 (November 3) renames `--run-cache-mode` to `--state-mode` and ignores `flags:` in installed packages, the radar entry updated on December 2 says the 2.0 line still ships point releases alongside a 2.1.0 alpha, and 1.13.0rc1 was yanked, so ignore the 1.13 line until a final release. Dagster 1.13.30 (November 12) dropped Python 3.10, as `snowflake-connector-python` 4.8.1 did on October 26, so continuous integration and container images need Python 3.11 or later. Databricks says Genie ZeroOps is in public beta after seeing more than 80,000 customer pipeline issues, with "over half" needing company-specific knowledge to fix, and gives no resolution rate, time saved or price. Databricks and Snowflake now describe the same loop, an agent that reads lineage and logs and opens a pull request for a person to review, and Snowflake's under-16-minutes claim is self-reported. Databricks also says agent-written Spark Declarative Pipelines used about 34 times less compute across 528 builds, yet its table shows more silent wrong-output bugs (85 of 264 against 73 of 264). Databricks SQL AI Functions stop working below Runtime 17.3 LTS from February 1, 2027.
+
+Access control and silent behaviour changes remain the practical risk. Snowflake's bundle 2026_07 is enabled by default in the 10.37 release: owner-executed ownership transfers need the target role active or `MANAGE GRANTS`, new string columns get corrected byte lengths, and Information Schema views honour inherited grants. Admins can disable it until a "Generally Enabled" release Snowflake has not dated. The radar dropped the inherited-grants entry on November 23, though the object-level caveat stays in the October 17 note. Snowflake also put temporary role grants in preview, made per-user quota overrides generally available and put a `PLAN` privilege on DCM Projects in preview, and `PLAN` runs with the owner role's privileges, so a PLAN-only role can read definitions of objects it cannot otherwise access. DuckDB 2.0 LTS ships a one-way default storage format that DuckDB below 2.0 cannot read, with 114 issues in five days by October 26, so hold writers on 1.5 until 2.0.1. Snowflake's connector 5.0.0 went stable with 30-plus breaking changes, and `dbt-snowflake` 1.12.5 now allows connector versions below 6.0.0 with no test evidence for 5.x. Dagster 1.13.26 makes `dbt-core` an extra of `dagster-dbt`, and installing `dbt-core` beside Fusion's `dbt` package makes both overwrite each other with no pip error. Prefect said on July 13 it is acquiring Dagster Labs. Dagster's own site now says "Part of Prefect", but no first-party page gives a closing date, and the July 13 letter's title still reads "Prefect is Acquiring Dagster". Onehouse's Lakegres, a vector search served from an index stored inside Hudi and Iceberg tables, claims 79 milliseconds warm median against 582 for Databricks AI Search on 1 billion vectors, from one vendor-run dataset that did not measure continuous index maintenance. The radar dropped Databricks Lakebase Search, `pg_vectorsearch`, the Iceberg v2 to v3 in-place upgrade, `interactive_table` and the Airflow Common AI provider on November 23 after 33 to 37 days with no follow-up. It dropped the DuckDB 2.0 LTS storage-format and Snowflake Pipeline Builder entries on December 2 after 33 to 37 days with no follow-up.
 
 ## Open questions
 
+- Does AWS publish the method behind Athena on DuckDB's "up to 2x faster and up to 50% cheaper" claim, enforce the per-query scan cap after preview, and does anyone test it independently?
+- Does Databricks publish a benchmark, replication lag and an availability status for Lakebase read replicas, and a comparison with Aurora or Snowflake Postgres?
+- Does anyone rerun Mason against a tuned Postgres, count the queries it refuses, and see a Mason Cloud price and a second maintainer?
+- Does Zipher publish a baseline, a written platform list and a rollback description for its 40 to 60% saving?
 - How much of a real project's DAG is unchanged between runs? Without that distribution, dbt State's saving and its per-table bill are both unmeasured outside vendor framing.
 - Does a measured overshoot test show how far past a per-user quota or budget a looping agent runs on Cortex AI Gateway, given evaluation that can lag up to 6.5 hours?
 - Does anyone rerun the Spark Declarative Pipelines comparison on their own tasks, priced in dollars and counting silent wrong-output bugs?
@@ -29,7 +35,7 @@ Access control and silent behaviour changes remain the practical risk. Snowflake
 - Does Snowflake publish refresh billing for semantic view materializations, and does Cortex Analyst or Cortex Agents add support for them?
 - Does Snowflake say whether per-user quota overrides are a hard stop, and does it document what a PLAN-only role can read on DCM Projects?
 - Does DuckDB 2.0.1 arrive with the open wrong-result issues closed, and do `dbt-duckdb` jobs and Dagster assets that share a file move together?
-- Does dbt publish a changelog and a tag for 2.0.9, and does a dbt 2.x release follow 2.0.11?
+- Does dbt publish a changelog and a tag for 2.0.9, and what does the 2.1.0 alpha change beyond 2.0.11?
 - Does any `dbt-snowflake` release cite test results on `snowflake-connector-python` 5.x, now that the cap is lifted without them?
 - When does Snowflake date the "Generally Enabled" release that ends the bundle 2026_07 opt-out, and which accounts have already tested grant transfers and column widths?
 - The new dbt Semantic Layer YAML specification has no published migration path and no statement on how long both will be supported.
@@ -39,12 +45,30 @@ Access control and silent behaviour changes remain the practical risk. Snowflake
 - Does the Terraform provider show a clean plan for inherited grants, and what is the precedence when metastore-level and view-level attribute-based access control both match a column?
 - Does an independent test of AgentCore Runtime V2 confirm the vendor-reported startup figures?
 - AgentCore Gateway rate limiting fails open on transient errors. How often does that happen in practice?
-- Does Prefect announce a closing date for the Dagster Labs acquisition, and does dagster-dbt keep its release cadence?
+- Dagster's site now says "Part of Prefect". Does a first-party page give a closing date for the Dagster Labs acquisition, and does dagster-dbt keep its release cadence?
 - Does Onehouse measure continuous index maintenance for Lakegres and rerun the comparison with named hardware, and does the cost case hold against a separate vector store?
 - Does a dbt 2.0.11 pilot find package `flags:` or `DBT_ENGINE_` variables breaking CI?
 - Does Snowflake Pipeline Builder reach general availability with a plan for how it sits beside Dagster-run dbt?
 - Does a staging run of `dbt-databricks` 1.13.0 break on Hive metastore views or `tblproperties` overrides?
 - Does PostHog publish a cost or latency figure for HogLake?
+
+## 2026-12-02
+
+![[2026-12-02#^headline-athena-duckdb]]
+
+![[2026-12-02#^de-athena-duckdb]]
+
+![[2026-12-02#^de-postgres-read-path]]
+
+![[2026-12-02#^de-ontology-status]]
+
+![[2026-12-02#^de-dagster-prefect]]
+
+![[2026-12-02#^tool-mason]]
+
+![[2026-12-02#^tool-zipher]]
+
+Source note: [[2026-12-02]]
 
 ## 2026-11-23
 
@@ -714,21 +738,24 @@ Source note: [[2026-09-03]]
 ## On the radar
 
 - `🟢 ADOPT` `⚠️` **dbt State**. (was [[2026-10-21]]) [[2026-11-23]]
-- `🔵 TRIAL` `⚠️` **dbt v2.0 single-engine migration**. (was [[2026-09-21]]) [[2026-10-26]]
+- `🔵 TRIAL` `⚠️` **dbt v2.0 single-engine migration**. (was [[2026-10-26]]) [[2026-12-02]]
 - `🔵 TRIAL` `⚠️` **Snowflake Cortex AI Gateway**. (was [[2026-11-06]]) [[2026-11-23]]
 - `🔵 TRIAL` **Databricks Unity Gateway API**. (was [[2026-10-21]]) [[2026-11-23]]
-- `🔵 TRIAL` **Databricks Genie One MCP server**. (was [[2026-09-25]]) [[2026-10-26]]
 - `🔵 TRIAL` `⚠️` **Amazon Bedrock AgentCore Gateway**. (was [[2026-10-21]]) [[2026-11-23]]
 - `🔵 TRIAL` **AgentCore Gateway dimensional rate limits**. (was [[2026-10-21]]) [[2026-11-23]]
 - `🔵 TRIAL` **dbt Projects on Snowflake CI capabilities**. (was [[2026-10-17]]) [[2026-11-23]]
 - `🔵 TRIAL` **Snowflake Advanced Semantics / Semantic Studio**. (was [[2026-10-02]]) [[2026-11-06]]
 - `🟡 ASSESS` **Amazon Bedrock AgentCore Runtime V2**. [[2026-11-16]]
 - `🟡 ASSESS` **Apache Ossie / Open Semantic Interchange**. (was [[2026-11-06]]) [[2026-11-16]]
-- `◻️ WATCH` `⚠️` **DuckDB 2.0 LTS default storage format**. (was [[2026-10-21]]) [[2026-10-26]]
+- `🟡 ASSESS` `⚠️` **Amazon Athena on DuckDB (preview)**. [[2026-12-02]]
 - `◻️ WATCH` **Snowflake Horizon Context**. (was [[2026-10-17]]) [[2026-11-06]]
-- `◻️ WATCH` **Snowflake Pipeline Builder and task graphs in DCM Projects**. [[2026-10-30]]
 - `◻️ WATCH` **Databricks Genie Ontology**. [[2026-11-16]]
-- `⚠️ CAUTION` **Orchestrator ownership change (Prefect acquiring Dagster Labs)**. (was [[2026-10-08]]) [[2026-11-16]]
+- `◻️ WATCH` **Mason (open core, Apache-2.0)**. [[2026-12-02]]
+- `◻️ WATCH` **Zipher (paid)**. [[2026-12-02]]
+- `⚠️ CAUTION` **Orchestrator ownership change (Prefect acquiring Dagster Labs)**. (was [[2026-11-16]]) [[2026-12-02]]
+- `⚫ DROPPED` **Databricks Genie One MCP server**. [[2026-09-25]], removed [[2026-12-02]]
+- `⚫ DROPPED` **DuckDB 2.0 LTS default storage format**. [[2026-10-21]], removed [[2026-12-02]]
+- `⚫ DROPPED` **Snowflake Pipeline Builder and task graphs in DCM Projects**. [[2026-10-30]], removed [[2026-12-02]]
 - `⚫ DROPPED` **Bedrock Managed Knowledge Base agentic retrieval**. [[2026-09-18]], removed [[2026-11-23]]
 - `⚫ DROPPED` **Snowflake inherited grants**. [[2026-10-17]], removed [[2026-11-23]]
 - `⚫ DROPPED` **dbt `interactive_table` materialization**. [[2026-09-16]], removed [[2026-11-23]]
