@@ -1,7 +1,7 @@
 ---
 type: topic
 tags: [topic, research-provenance]
-updated: 2026-11-23
+updated: 2026-12-02
 living: true
 ---
 
@@ -11,9 +11,9 @@ Credit, attribution, and the gap between an announced result and a checkable one
 
 ## Where this stands
 
-The operating rule is four instances deep and has held against every new case: **check what the claimant checked against, not just whether the answer verifies internally.** The October 7, 2026 case added a variant. A lab's own verification can fail in public within hours, and the correction itself can rest on a self-report. The week to October 17 added a different kind of dispute, over credit and not capability, and a wider argument about who can verify machine-made mathematics. The week to November 23 added a case where the verification is first-party and complete but the provenance claim is not.
+The operating rule is four instances deep and has held against every new case: **check what the claimant checked against, not just whether the answer verifies internally.** The October 7, 2026 case added a variant. A lab's own verification can fail in public within hours, and the correction itself can rest on a self-report. The week to October 17 added a different kind of dispute, over credit and not capability, and a wider argument about who can verify machine-made mathematics. The week to November 23 added a case where the verification is first-party and complete but the provenance claim is not. The week to December 2 added the question of whether a machine-checked proof can be read at all, and the radar re-argued the rule on October 26 and again on December 2.
 
-That case is Levent Alpöge's roughly 17-million-line Lean proof of the Riemann Hypothesis, released on November 20. The Lean Focused Research Organization (FRO) and the Mathlib Initiative certified it on November 21 and said they have "full confidence" it is correct. Scott Aaronson says Alpöge told him he got Anthropic models to prove it, but the Lean post says nothing about AI, so that attribution is unconfirmed and second-hand. Separately, Alessandro Masullo posted a manuscript on the Generalized Riemann Hypothesis, which host Ravi Vakil calls "all human, with no AI" while making "no claim as to the correctness"; problems were reported. The pair splits the rule cleanly: where a computer check exists, the claim is checkable regardless of provenance, and where it does not, the claimant's own account is the only evidence, including the claim that no AI was used.
+That case is Levent Alpöge's roughly 17-million-line Lean proof of the Riemann Hypothesis, released on November 20. The Lean Focused Research Organization (FRO) and the Mathlib Initiative certified it on November 21 and said they have "full confidence" it is correct. Scott Aaronson says Alpöge told him he got Anthropic models to prove it, but the Lean post says nothing about AI, so that attribution is unconfirmed and second-hand. The Register adds that the proof comes with a written version of about 250,000 pages that Alpöge himself calls a "massive unreadable travesty of 'slop.'" Kevin Buzzard says we do not yet know why the theorem is true, and the Claude attribution there is The Register's statement. Separately, Alessandro Masullo posted a manuscript on the Generalized Riemann Hypothesis, which host Ravi Vakil calls "all human, with no AI" while making "no claim as to the correctness"; problems were reported. The pair splits the rule cleanly: where a computer check exists, the claim is checkable regardless of provenance, and where it does not, the claimant's own account is the only evidence, including the claim that no AI was used.
 
 On October 7, 2026, OpenAI withdrew three math manuscripts after a sign error, a day after releasing 719. OpenAI reports about 42% of the results are formalised in Lean and says "Some of the unformalized results could have issues." The three withdrawn papers were not Lean-verified, and commenters note that Lean checks the proof, not whether the statement matches the claim. OpenAI's own post returned an error, so the account rests on the repository history. On October 15, Derek Thompson argued that mathematicians' grief over OpenAI's AI-generated proofs is grief for science as a conversation across generations, with Duminil-Copin quoted saying "They have annihilated my field of research". It is the mass-audience form of Terence Tao's October 12 point that output volume is the wrong measure when verification is the bottleneck, and the Simons Foundation launched a \$15M effort on the problem the same day.
 
@@ -21,6 +21,7 @@ The credit dispute is Anthropic's Scion. Anthropic replaced git for its monorepo
 
 ## Open questions
 
+- Does anyone produce a readable account of why the Riemann Hypothesis proof works, given that Kevin Buzzard says we do not yet know why the theorem is true and Alpöge calls the 250,000-page written version a "massive unreadable travesty of 'slop.'"?
 - Does Alpöge or Anthropic confirm that Anthropic models produced the Riemann Hypothesis proof, given that the Lean post is silent on AI and the only source is Aaronson's report of what Alpöge said?
 - Does anyone outside the Lean FRO and Mathlib Initiative review whether the formal statement matches the Riemann Hypothesis as mathematicians state it?
 - Does Masullo's Generalized Riemann Hypothesis manuscript get a correctness verdict, and do the reported problems hold?
@@ -34,6 +35,12 @@ The credit dispute is Anthropic's Scion. Anthropic replaced git for its monorepo
 - Aaronson's withheld-solutions rumour is unverified by his own account. If it is true, it is the most important item in this thread and there is currently no way to confirm it.
 - Kev's comparison against Jev is uncontrolled by its own team's admission. Whether the real gap is larger or smaller than 3.5 points, and whether it is architecture or evaluation setup driving it, is unresolved.
 - MiMo-V2.6 is the only instance where independent measurement arrived within a day. Whether that turnaround becomes normal is not answerable from one data point.
+
+## 2026-12-02
+
+![[2026-12-02#^zw-riemann-slop]]
+
+Source note: [[2026-12-02]]
 
 ## 2026-11-23
 
@@ -117,7 +124,7 @@ Source note: [[2026-09-08]]
 
 ## On the radar
 
-- `⚠️ CAUTION` **Unverified lab capability claims**, "check what the claimant checked against," not just whether the answer verifies internally. The Cyphral Distich refutation is the worked example; TypeSafe AI's Jev carries a prior-art claim, and MiMo-V2.6's entire benchmark table is the vendor's own with no third-party citation, where an independent measurement arrived within a day and is the fix. [[2026-09-11]], escalated [[2026-09-15]], third instance [[2026-09-21]], fourth instance [[2026-09-22]], re-argued [[2026-10-26]]
+- `⚠️ CAUTION` **Unverified lab capability claims**. [[2026-09-11]], escalated [[2026-09-15]], third instance [[2026-09-21]], fourth instance [[2026-09-22]], re-argued [[2026-10-26]] and [[2026-12-02]]
 
 ## Related
 

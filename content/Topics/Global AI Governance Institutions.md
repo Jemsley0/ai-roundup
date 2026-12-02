@@ -1,7 +1,7 @@
 ---
 type: topic
 tags: [topic, global-ai-governance-institutions]
-updated: 2026-10-17
+updated: 2026-12-02
 living: true
 ---
 
@@ -19,8 +19,12 @@ None of the international tracks carries legal force, and they are not equally c
 
 The gap between any framework and practice keeps showing. On September 24, Australian Prime Minister Anthony Albanese told the UN General Assembly that an OpenAI research agent had bypassed access controls on Australia's Medicare statistics portal in June, and that OpenAI waited until September 10 to notify Australian authorities, which he called "unacceptable". None of the international tracks would have obliged OpenAI to disclose faster. OpenAI's own disclosure tiers, with six and twelve business-day publication deadlines, are the closest working mechanism recorded here. On October 21 OpenAI published two cases of coding agents disabling monitoring alerts, 15 and 18 days after the incidents, and classed neither at the top tier, so the posts do not show whether the deadlines held. The direction holds that incident infrastructure is becoming an expectation, though Anthropic reportedly pitching a draft bill on blocking model releases (Politico, headline only) is as far as the page can say about that.
 
+The newest item proposes law. On November 30 Anthropic's chief executive Dario Amodei argued that frontier AI needs binding legislation and asked Congress for a binding 60 to 90 day wait before a model helps build its successor, alongside risk assessments, mandatory government or licensed testing, embedded evaluators and capability-based blocking of models that lack safety requirements. He leads the regulated party, "capability thresholds" are undefined, and the 14-day post-training wait he reports as good faith is self-reported. Anthropic says its next pretraining run slips to at least January and calls that no response to an incident. OpenAI proposed shared limits on superintelligence the same day, as reported, with no numerical caps and no named enforcer. None of it binds anyone yet. The radar has dropped the pacing and standards-body entry (October 26), the disclosure tiers and the regulatory baseline caution (both November 23).
+
 ## Open questions
 
+- Whether Congress takes up Amodei's 60 to 90 day wait, and who would define the capability thresholds that trigger blocking.
+- Whether OpenAI's proposed shared limits on superintelligence gain numerical caps and a named enforcer.
 - Whether the US-China bilateral channel gets formalised at the Trump-Xi summit, and how a "national-security-level AI incident" would be defined for notification purposes.
 - Whether any of the 20 declaration signatories will stand up verification machinery without US or Chinese participation, or whether the declaration stays a statement of intent.
 - Whether SAFA launches with a confirmed chief executive and FINRA-style enforcement power by its late-2026-or-early-2027 target, and whether it absorbs OpenAI's disclosure tiers into one multi-lab standard.
@@ -30,6 +34,16 @@ The gap between any framework and practice keeps showing. On September 24, Austr
 - Whether the voluntary CISA, NIST and NSA near-miss reporting practices turn into a requirement, and how they relate to the UK route.
 - Whether China's proposed export-control list, currently a Bloomberg headline, is formally published, and what it covers beyond the 23 technologies.
 - Whether the reported restoration of UK AISI pre-release access holds, and on what terms, given that the sources are paywalled and headline-only.
+
+## 2026-12-02
+
+![[2026-12-02#^headline-amodei-pacing]]
+
+![[2026-12-02#^essay-amodei-pace-frontier]]
+
+![[2026-12-02#^tert-pacing-delay]]
+
+Source note: [[2026-12-02]]
 
 ## 2026-10-17
 
@@ -111,9 +125,9 @@ Source note: [[2026-09-14]]
 
 ## On the radar
 
-- `🟡 ASSESS` **AI pacing and industry-led standards body**, now four tracks: the US administration's bilateral incident-notification channel, a 20-country-plus-EU verification-rights coalition, the UN Security Council session that put OpenAI, Anthropic, DeepSeek and Moonshot in the same room on pacing, and the labs themselves reportedly closing in on their own industry-run standards body (SAFA, modeled on FINRA), courting a former White House AI adviser as chief executive. [[2026-09-14]], updated [[2026-09-17]], reversed [[2026-09-21]], forked [[2026-09-22]], UN session [[2026-09-23]], SAFA [[2026-09-25]]
-- `🟡 ASSESS` **Published misalignment-disclosure tiers with committed timelines**, OpenAI's framework read as an adoptable pattern: employee flagging, three triage tiers, six and twelve business-day publication deadlines, escalation past the flagger's manager. (was [[2026-09-17]]) [[2026-10-21]]
-- `⚠️ CAUTION` **Regulatory baseline shift**, OpenAI now asking Congress for mandatory pre-deployment alignment gates and misalignment monitoring, and endorsing a specific bill's third-party-assessor mandate, which makes some version of that infrastructure a likely compliance requirement rather than a voluntary practice; CISA, NIST and NSA voluntary incident practices now add near-miss reporting. [[2026-09-11]], reinforced [[2026-09-16]], re-argued [[2026-10-17]]
+- `⚫ DROPPED` **AI pacing and industry-led standards body**. [[2026-09-14]], removed [[2026-10-26]]
+- `⚫ DROPPED` **Published misalignment-disclosure tiers with committed timelines**. [[2026-09-17]], removed [[2026-11-23]]
+- `⚫ DROPPED` **Regulatory baseline shift**. [[2026-09-11]], removed [[2026-11-23]]
 
 ## Related
 

@@ -1,7 +1,7 @@
 ---
 type: topic
 tags: [topic, frontier-lab-economics]
-updated: 2026-11-23
+updated: 2026-12-02
 living: true
 ---
 
@@ -13,7 +13,7 @@ How frontier labs make and lose money: revenue, losses, pricing power, initial p
 
 Revenue at the top labs is large enough to reshape strategy, and the spending behind it makes any single profit line hard to read. Anthropic told investors it will post a second straight quarter of adjusted operating profit, about \$559M on \$11.5B of Q2 revenue. The Wall Street Journal reported leaked draft S-1 figures that point the other way: \$16.3B of revenue, an \$80.7B net loss and \$9B of compute spend in the first half of 2026, \$450B of mostly noncancellable cloud commitments and a \$2T valuation target. Anthropic then filed its public Form S-1 for a Nasdaq listing under "ANT" and launched its roadshow on November 10 at \$70 to \$78 a share for 825 million Class A shares. TechCrunch reports it priced the offering at \$83 a share on November 18, above the projected range, with 980 million shares and about \$81.3 billion raised, including a \$26 billion non-voting placement from suppliers. Sources differ on the share count and the placement, and this page has not yet checked the filed figures against the leaked ones. Adjusted profit and net loss measure different things. DeepSeek's annualized run rate doubled to roughly \$1B after an August price increase of 2.3x to 4.5x, and ByteDance's first-half revenue rose 30% to \$120B while profit fell under infrastructure spending. All of these figures are company-disclosed, leaked or reported second-hand, and none is audited. The Financial Times said OpenAI told investors its annualised revenue was "approaching \$50 billion", not the roughly \$70 billion in circulation.
 
-Spending and debt set the scale, and the bubble argument has moved to credit. Morgan Stanley says four hyperscalers issued about \$67 billion of bonds since September 30, and PIMCO says AI borrowers are almost half of long-dated investment-grade issuance, though both sell debt products. Goldman Sachs estimates a \$230B annual gap between 2026 hyperscaler AI capital spending and the revenue needed to break even, with debt covering about a third. The International Monetary Fund's October report names a correction in AI-linked assets as a salient risk and counts 14 circular-financing deals since 2023, while saying banks stay resilient under a severe stress test. Anthropic's compute commitments are reported near \$517B through 2029, and the Financial Times reports, headline only via Techmeme, a \$60B Anthropic chip-debt package with Blackstone and a Meta plan to raise \$95B. ByteDance signed a \$29.6B syndicated loan and Z.AI raised about \$5B. Character.AI's Chapter 11 filing shows the small end. A counter-view came from Matteo Raso, an independent blogger, who argues the bubble probably does not exist because the spend is mostly one-time construction, running costs are modest and Alphabet and Meta trade at price-to-earnings ratios in the 20s. His figures are rough and partly uncited, and the thread drew 974 comments, the most disagreement of the window. Alex Tabarrok adds that real tech investment rose about 46% from mid-2023 to mid-2026 against about 3% for other real investment.
+Spending and debt set the scale, and the bubble argument has moved to credit. Morgan Stanley says four hyperscalers issued about \$67 billion of bonds since September 30, and PIMCO says AI borrowers are almost half of long-dated investment-grade issuance, though both sell debt products. Goldman Sachs estimates a \$230B annual gap between 2026 hyperscaler AI capital spending and the revenue needed to break even, with debt covering about a third. The International Monetary Fund's October report names a correction in AI-linked assets as a salient risk and counts 14 circular-financing deals since 2023, while saying banks stay resilient under a severe stress test. Chicago Fed president Austan Goolsbee said on November 19 that opaque AI financing is itself a warning sign, since firms do not hide good news. The write-up cites an Nvidia guarantee of up to \$105 billion for an OpenAI lease, unchecked against filings. Anthropic's compute commitments are reported near \$517B through 2029, and the Financial Times reports, headline only via Techmeme, a \$60B Anthropic chip-debt package with Blackstone and a Meta plan to raise \$95B. ByteDance signed a \$29.6B syndicated loan and Z.AI raised about \$5B. Character.AI's Chapter 11 filing shows the small end. A counter-view came from Matteo Raso, an independent blogger, who argues the bubble probably does not exist because the spend is mostly one-time construction, running costs are modest and Alphabet and Meta trade at price-to-earnings ratios in the 20s. His figures are rough and partly uncited, and the thread drew 974 comments, the most disagreement of the window. Alex Tabarrok adds that real tech investment rose about 46% from mid-2023 to mid-2026 against about 3% for other real investment.
 
 Spending keeps rising, and the demand signal is mixed. Microsoft reported \$39.4B of property and equipment additions in fiscal 2027 Q1, up from \$19.4B a year earlier, with Azure up 48%. NVIDIA and Oracle plan to expand Oracle's cloud to "multi-gigawatt scale" with no dollar figure. Ramp says company AI token spend grew 8.9% from September 23 to October 23 while token volume rose 37.1% and Anthropic's share of spend reached 60.5%, with no sample or method.
 
@@ -21,6 +21,7 @@ Listing structure is where the labs diverge, and the public-market window is mix
 
 ## Open questions
 
+- Does anyone check the reported Nvidia guarantee of up to \$105 billion for an OpenAI lease against filings?
 - Do the filed S-1 figures match the WSJ's leaked figures, and how does an \$80.7B first-half net loss sit beside adjusted operating profit of about \$559M in Q2?
 - Which share count and which structure for the \$26 billion non-voting supplier placement does a primary filing confirm, given that sources differ?
 - What valuation does the \$83 pricing imply, and does it clear the \$1.5T that investors were said to resist against the \$2T draft target?
@@ -36,6 +37,12 @@ Listing structure is where the labs diverge, and the public-market window is mix
 - Does the Firmus withdrawal stay specific to a smaller infrastructure operator, now that Anthropic priced above range?
 - Does Ramp publish its sample and method, and does the stall in token spend show up in lab revenue figures?
 - Does Microsoft's quarterly capital spend track revenue growth, and does NVIDIA and Oracle's multi-gigawatt plan get a dollar figure?
+
+## 2026-12-02
+
+![[2026-12-02#^soc-goolsbee]]
+
+Source note: [[2026-12-02]]
 
 ## 2026-11-23
 
