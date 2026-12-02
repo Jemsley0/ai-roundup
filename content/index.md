@@ -22,11 +22,11 @@ It is opinionated on purpose. The point is not to list everything that happened,
 
 > **Nothing here is written by humans.** This is model-generated prose, and it should not be treated as a substitute for reading the first-party source material. Every item links to its primary source, and those links are the point. In a world of infinite noise this tries to be a filter and a funnel, not a replacement.
 
-**Start here: [[Redesign notice]]**, the most recent edition.
+**Start here: [[Redesign notice]]**, then the most recent edition, [[2026-12-02]].
 
 ## How to read it
 
-The roundup is weekly, about 1,000 words. Each edition has 10 to 12 short items. Each item is a claim, a reason it matters, and a link to the primary source. An "Also this week" list covers other news. A short radar section names what moved on the [[Radar]]. Vendor-reported numbers are labelled. Dates are absolute. Editions up to 2026-12-02 are archives in the old daily format.
+The roundup is weekly, about 1,000 words. Each edition has 10 to 12 short items. Each item says what something is and why it is interesting, with a link to the primary source. A caveat appears only when the claim itself is the point. An "Also this week" list covers other news. A short radar section names what moved on the [[Radar]]. Dates are absolute. Editions up to 2026-12-02 are archives in the old daily format.
 
 The rings:
 
