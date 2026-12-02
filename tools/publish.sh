@@ -9,7 +9,7 @@
 #   tools/publish.sh DATE --body FILE [--coauthor LINE] [--also FILE ...]
 #   tools/publish.sh --no-copy --branch NAME --title TITLE --body FILE [--coauthor LINE]
 #
-#   DATE        Edition date, YYYY-MM-DD. Copies DATE.md, Radar.md and Topics/*.md.
+#   DATE        Edition date, YYYY-MM-DD. Copies DATE.md and Radar.md.
 #   --body      Path to the PR body (markdown). Required.
 #   --coauthor  Full trailer line to append to the commit message, e.g.
 #               "Co-Authored-By: Name <email>". Optional.
@@ -66,7 +66,6 @@ fi
 if [[ $NOCOPY -eq 0 ]]; then
   cp "$VAULT/$DATE.md" content/
   cp "$VAULT/Radar.md" content/
-  cp "$VAULT/Topics/"*.md content/Topics/
   for f in "${ALSO[@]:-}"; do [[ -n "$f" ]] && cp "$VAULT/$f" content/; done
 fi
 if compgen -G 'content/Process Notes*' >/dev/null || [[ -d content/Research ]]; then
@@ -78,7 +77,7 @@ npx quartz build >/tmp/quartz-build.log 2>&1 || { tail -20 /tmp/quartz-build.log
 echo "publish: build ok"
 
 # A pair of unescaped $ renders as KaTeX. Fail on any page.
-if grep -l 'language-math' public/*.html public/topics/*.html 2>/dev/null; then
+if grep -l 'language-math' public/*.html 2>/dev/null; then
   fail "unescaped \$ pair rendered as math (files above); escape as \\\$ in the vault and rerun"
 fi
 # Broken internal links on the pages this run touched.
