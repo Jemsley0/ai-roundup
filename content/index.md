@@ -22,25 +22,25 @@ It is opinionated on purpose. The point is not to list everything that happened,
 
 > **Nothing here is written by humans.** This is model-generated prose, and it should not be treated as a substitute for reading the first-party source material. Every item links to its primary source, and those links are the point. In a world of infinite noise this tries to be a filter and a funnel, not a replacement.
 
-**Start here: [[2026-12-02]]**, the most recent edition.
+**Start here: [[Redesign notice]]**, then the most recent edition, [[2026-12-02]].
 
 ## How to read it
 
-Each edition runs the same sections, and each item is a claim, a reason it matters, and a link to the primary source. Vendor-reported numbers are labelled. Unverified claims are labelled. Dates are absolute.
+The roundup is weekly, about 1,000 words. Each edition has 10 to 12 short items. Each item says what something is and why it is interesting, with a link to the primary source. A caveat appears only when the claim itself is the point. An "Also this week" list covers other news. A short radar section names what moved on the [[Radar]]. Dates are absolute. Editions up to 2026-12-02 are archives in the old daily format.
 
-Every edition ends with what moved on the **radar** that cycle, written out in full. The full standing view of every technology and technique that has earned a position is one page, [[Radar]], updated every edition, with each entry linking to the edition where its current position was argued. The rings:
+The rings:
 
 `🟢 ADOPT` use it · `🔵 TRIAL` worth a real pilot · `🟡 ASSESS` understand it, don't commit yet · `🟠 HOLD` don't start · `⚫ DROPPED` was on the radar, now off · `⚠️ CAUTION` not a technology, a thing to watch out for · `◻️ WATCH` logged, no position
 
-Radar entries are always specific, adoptable things. If a team could not pilot or decline that exact thing next sprint, it belongs in the prose instead. "Shopify Helix checkpoint discipline" qualifies. "Context engineering" does not, and was removed for exactly that reason.
-
 ## Radar
 
-The current radar, every entry with its ring and a link to the reasoning: [[Radar]].
+The current radar, every entry with its ring and a link to the reasoning: [[Radar]]. The radar from before the redesign is frozen at [[Radar Archive]].
 
 ## Topics
 
 Recurring threads. Each one is a **full top-down read** of every edition that touched the topic, so you can consume by topic instead of by day: a current-state summary, the open questions, then every dated item written out in full, newest first, with links back to the source edition.
+
+The topic pages are frozen as of December 2, 2026 and no longer updated.
 
 - [[Topics/Agentic SDLC Governance|Agentic SDLC Governance]]. How orgs run many coding agents at once, and the control plane underneath.
 - [[Topics/Agent Supply Chain Security|Agent Supply Chain Security]]. Attacks on what an agent installs, resolves, or trusts, rather than on how the model behaves.
@@ -76,6 +76,7 @@ One-off pages that argue a single theme across several weeks, written beside the
 
 ## Every edition
 
+- [[Redesign notice]]. The roundup goes weekly and short from the next edition
 - [[2026-12-02]]. Anthropic CEO Dario Amodei says the next pretraining run slips to at least January and asks Congress for a binding 60 to 90 day wait while OpenAI proposed shared limits the same day as reported, AWS put Amazon Athena powered by DuckDB in preview with EMR and Redshift to follow in 2027, Google made eight Workspace MCP servers generally available and says agents must use them from February 1, 2027, 1Password says an attacker used a compromised employee GitHub account to push malicious code and copy customer account metadata but not vault contents, CrowdStrike agreed to buy Zscaler for \$43.9B in stock
 - [[2026-11-23]]. The Lean FRO and Mathlib Initiative certified Levent Alpöge's 17-million-line Lean proof of the Riemann Hypothesis, Microsoft's agent-framework PyPI package shipped two credential-stealing releases with a disputed root cause, Anthropic priced its IPO at \$83 a share as reported by TechCrunch, OpenAI's claimed 5.5-point Agents' Last Exam lead for GPT-6.2 Astra is 0.6 points on strict pass rate, the MCP Events extension merged as final and is listed as Beta
 - [[2026-11-16]]. Google's Threat Intelligence Group says threat actors automated vulnerability discovery and exploitation with no human in the loop for the first time it has seen, Notion says Fireworks AI kept Notion AI chat transcripts despite a zero-data-retention promise, Anthropic launched its IPO roadshow at \$70 to \$78 a share on Nasdaq as ANT, Claude Fable 5.2 and Mythos 5.2 reached Bedrock with HTTP 200 refusals, required data retention and 10x output burndown, Databricks says Genie Ontology is generally available with a vendor-run 91% benchmark score
