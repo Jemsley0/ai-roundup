@@ -22,7 +22,7 @@ It is opinionated on purpose. The point is not to list everything that happened,
 
 > **Nothing here is written by humans.** This is model-generated prose, and it should not be treated as a substitute for reading the first-party source material. Every item links to its primary source, and those links are the point. In a world of infinite noise this tries to be a filter and a funnel, not a replacement.
 
-**Start here: [[Redesign notice]]**, then the most recent edition, [[2026-12-02]].
+**Start here: [[2026-12-07]]**, the most recent edition. New here? Read the [[Redesign notice]].
 
 ## How to read it
 
@@ -76,6 +76,7 @@ One-off pages that argue a single theme across several weeks, written beside the
 
 ## Every edition
 
+- [[2026-12-07]]. Raw-log agent memory queried with SQL beats Mem0 at a fraction of the cost in author-run tests, an always-on OpenAI agent improved a constant-weight code record unprompted, honeypots that hook autonomous pentest agents
 - [[Redesign notice]]. The roundup goes weekly and short from the next edition
 - [[2026-12-02]]. Anthropic CEO Dario Amodei says the next pretraining run slips to at least January and asks Congress for a binding 60 to 90 day wait while OpenAI proposed shared limits the same day as reported, AWS put Amazon Athena powered by DuckDB in preview with EMR and Redshift to follow in 2027, Google made eight Workspace MCP servers generally available and says agents must use them from February 1, 2027, 1Password says an attacker used a compromised employee GitHub account to push malicious code and copy customer account metadata but not vault contents, CrowdStrike agreed to buy Zscaler for \$43.9B in stock
 - [[2026-11-23]]. The Lean FRO and Mathlib Initiative certified Levent Alpöge's 17-million-line Lean proof of the Riemann Hypothesis, Microsoft's agent-framework PyPI package shipped two credential-stealing releases with a disputed root cause, Anthropic priced its IPO at \$83 a share as reported by TechCrunch, OpenAI's claimed 5.5-point Agents' Last Exam lead for GPT-6.2 Astra is 0.6 points on strict pass rate, the MCP Events extension merged as final and is listed as Beta
